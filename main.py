@@ -30,6 +30,8 @@ def main():
 
         player.draw(screen)
 
+        player.update(dt)
+
         # Last thing in the while loop
         pygame.display.flip()
 
