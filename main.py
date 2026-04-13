@@ -49,10 +49,19 @@ def main():
         updatable.update(dt)
         
         for a in asteroids:
+
+            # Check if asteroid collides with shot
+            for shot in shots:
+                if a.collides_with(shot):
+                    log_event("asteroid_shot")
+                    a.kill()
+
+            # Check if player dies
             if player.collides_with(a):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+                
 
 
         # Last thing in the while loop
